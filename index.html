@@ -2,8 +2,8 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>...</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>كل سنة وأنت طيب يا بابا</title>
   <!-- خطوط عربية أنيقة من Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -26,18 +26,23 @@
       padding: 0;
     }
 
-    body {
+    html, body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
       background-color: var(--bg-dark);
       color: var(--text-main);
       font-family: 'Cairo', sans-serif;
-      overflow-x: hidden;
       line-height: 1.8;
+      -webkit-text-size-adjust: 100%;
     }
 
     /* ================= 1. شاشة البداية: ستارة مسرحية كاملة ================= */
     #intro-screen {
       position: fixed;
       inset: 0;
+      width: 100%;
+      height: 100dvh;
       z-index: 9999;
       overflow: hidden;
       pointer-events: auto;
@@ -63,7 +68,7 @@
       opacity: 0;
     }
 
-    /* البلتكانة العلوية بأقواس المسرح (Scalloped Valance) */
+    /* البلتكانة العلوية بأقواس المسرح */
     .curtain-valance-wrap {
       position: absolute;
       top: 0;
@@ -79,8 +84,7 @@
     .valance-swags {
       flex: 1;
       height: 100%;
-      background:
-        radial-gradient(circle at 50% 0%, #9b1f38 0%, #6b0f23 65%, #3d0612 100%);
+      background: radial-gradient(circle at 50% 0%, #9b1f38 0%, #6b0f23 65%, #3d0612 100%);
       border-bottom: 4px solid var(--gold);
       border-bottom-left-radius: 50% 60%;
       border-bottom-right-radius: 50% 60%;
@@ -107,7 +111,7 @@
       opacity: 0;
     }
 
-    /* ضلفتا الستارة المخملية بثنيات مسرحية عميقة */
+    /* ضلفتا الستارة المخملية */
     .curtain-panel {
       position: absolute;
       top: 0;
@@ -129,7 +133,6 @@
       z-index: 2;
     }
 
-    /* حافة ذهبية بشراشيب خفيفة في المنتصف وأسفل الستارة */
     .curtain-panel::after {
       content: "";
       position: absolute;
@@ -159,7 +162,6 @@
       transform-origin: top right;
     }
 
-    /* حركة الفتح المسرحي للجنبين */
     #intro-screen.opened .curtain-left {
       transform: translateX(-106%) skewX(-8deg);
       border-bottom-right-radius: 35% 60%;
@@ -184,15 +186,6 @@
       user-select: none;
       -webkit-tap-highlight-color: transparent;
       transition: opacity 0.4s ease;
-    }
-
-    @media (max-width: 600px) {
-      .pull-rope-area {
-        right: 9%;
-      }
-      .curtain-valance-wrap {
-        height: 62px;
-      }
     }
 
     .pull-rope-area:active {
@@ -248,9 +241,9 @@
       background: rgba(20, 4, 8, 0.9);
       border: 1.5px solid var(--gold);
       color: var(--gold-light);
-      padding: 6px 20px;
+      padding: 6px 18px;
       border-radius: 30px;
-      font-size: 0.96rem;
+      font-size: 0.95rem;
       font-weight: 700;
       white-space: nowrap;
       box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6);
@@ -265,43 +258,45 @@
     /* ================= زر التحكم في الصوت ================= */
     #audio-control {
       position: fixed;
-      bottom: 20px;
-      left: 20px;
+      bottom: max(16px, env(safe-area-inset-bottom));
+      left: 16px;
       background: var(--bg-card);
       border: 1px solid var(--gold);
       color: var(--gold-light);
-      padding: 10px 16px;
+      padding: 9px 15px;
       border-radius: 30px;
       cursor: pointer;
       font-family: 'Cairo', sans-serif;
-      font-size: 0.9rem;
-      z-index: 10000;
+      font-size: 0.85rem;
+      z-index: 9998;
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+      -webkit-tap-highlight-color: transparent;
     }
 
     /* ================= المحتوى الرئيسي ================= */
     #main-content {
       opacity: 1;
+      width: 100%;
     }
 
     .container {
       max-width: 1000px;
       margin: 0 auto;
-      padding: 0 20px;
+      padding: 0 18px;
     }
 
     /* قسم الكشف عن المفاجأة */
     .hero {
-      min-height: 85vh;
+      min-height: 85dvh;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 60px 20px;
+      padding: 50px 18px;
       background: radial-gradient(circle at top, rgba(212, 175, 55, 0.12), transparent 65%);
       position: relative;
     }
@@ -311,29 +306,30 @@
       color: var(--gold-light);
       padding: 6px 20px;
       border-radius: 30px;
-      font-size: 0.95rem;
-      margin-bottom: 22px;
+      font-size: 0.92rem;
+      margin-bottom: 20px;
       letter-spacing: 0.5px;
     }
 
     .hero h1 {
       font-family: 'Amiri', serif;
-      font-size: clamp(2.4rem, 6vw, 4.2rem);
+      font-size: clamp(2.1rem, 7vw, 4.2rem);
       color: var(--gold-light);
-      margin-bottom: 20px;
+      margin-bottom: 18px;
       line-height: 1.3;
     }
 
     .hero p {
-      font-size: clamp(1.1rem, 2.5vw, 1.35rem);
+      font-size: clamp(1rem, 3.2vw, 1.3rem);
       color: var(--text-muted);
       max-width: 680px;
-      margin-bottom: 35px;
+      margin-bottom: 30px;
+      padding: 0 6px;
     }
 
     .scroll-hint {
       color: var(--gold);
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       animation: bounce 2s infinite;
     }
 
@@ -345,19 +341,19 @@
     /* عناوين الأقسام */
     .section-title {
       text-align: center;
-      margin: 60px 0 30px;
+      margin: 50px 0 26px;
     }
 
     .section-title h2 {
       font-family: 'Amiri', serif;
-      font-size: clamp(1.9rem, 4vw, 2.7rem);
+      font-size: clamp(1.75rem, 5vw, 2.7rem);
       color: var(--gold-light);
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     .section-title p {
       color: var(--text-muted);
-      font-size: 1.05rem;
+      font-size: 0.98rem;
     }
 
     /* ================= كومة الصور الحقيقية (Photo Stack) ================= */
@@ -365,17 +361,18 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      margin-bottom: 70px;
+      margin-bottom: 60px;
+      width: 100%;
     }
 
     .photo-stack {
       position: relative;
-      width: min(360px, 88vw);
-      height: min(450px, 60vh);
+      width: min(340px, 82vw);
+      height: min(430px, 54dvh);
       cursor: pointer;
       user-select: none;
       -webkit-tap-highlight-color: transparent;
-      margin: 15px auto 28px;
+      margin: 12px auto 24px;
     }
 
     .stack-photo {
@@ -383,7 +380,7 @@
       inset: 0;
       width: 100%;
       height: 100%;
-      padding: 12px;
+      padding: 10px;
       background: #f8f5ee;
       border-radius: 10px;
       box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
@@ -412,7 +409,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 16px;
+      gap: 12px;
       flex-wrap: wrap;
     }
 
@@ -420,16 +417,18 @@
       background: var(--bg-card);
       border: 1px solid var(--gold);
       color: var(--gold-light);
-      padding: 10px 22px;
+      padding: 9px 20px;
       border-radius: 50px;
       font-family: 'Cairo', sans-serif;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       font-weight: 700;
       cursor: pointer;
       transition: all 0.25s ease;
+      -webkit-tap-highlight-color: transparent;
     }
 
-    .stack-btn:hover {
+    .stack-btn:hover,
+    .stack-btn:active {
       background: var(--gold);
       color: #0b1120;
     }
@@ -437,28 +436,29 @@
     .stack-counter {
       color: var(--gold-light);
       font-weight: 700;
-      font-size: 1rem;
-      min-width: 75px;
+      font-size: 0.98rem;
+      min-width: 70px;
       text-align: center;
     }
 
     /* ================= كروت الرسائل التفاعلية ================= */
     .cards-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 24px;
-      margin-bottom: 70px;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+      margin-bottom: 60px;
     }
 
     .letter-card {
       background: linear-gradient(145deg, #16213a, #0f172a);
       border: 1px solid var(--border-gold);
       border-radius: 16px;
-      padding: 28px 24px;
+      padding: 24px 20px;
       cursor: pointer;
       text-align: center;
       transition: all 0.3s ease;
       position: relative;
+      -webkit-tap-highlight-color: transparent;
     }
 
     .letter-card:hover {
@@ -468,13 +468,13 @@
 
     .letter-card h3 {
       color: var(--gold-light);
-      font-size: 1.25rem;
-      margin-bottom: 12px;
+      font-size: 1.2rem;
+      margin-bottom: 10px;
     }
 
     .letter-hint {
       color: var(--gold);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       display: inline-block;
       padding: 4px 14px;
       border-radius: 20px;
@@ -483,9 +483,9 @@
 
     .letter-body {
       display: none;
-      margin-top: 16px;
+      margin-top: 14px;
       color: var(--text-muted);
-      font-size: 1.02rem;
+      font-size: 1rem;
       line-height: 1.9;
       border-top: 1px solid rgba(255,255,255,0.08);
       padding-top: 14px;
@@ -510,44 +510,75 @@
       background: linear-gradient(180deg, transparent, rgba(212, 175, 55, 0.08));
       border-top: 1px solid var(--border-gold);
       text-align: center;
-      padding: 70px 20px 90px;
-      margin-top: 40px;
+      padding: 60px 18px 95px;
+      margin-top: 30px;
     }
 
     .finale h2 {
       font-family: 'Amiri', serif;
-      font-size: clamp(2rem, 4.5vw, 3rem);
+      font-size: clamp(1.8rem, 5vw, 3rem);
       color: var(--gold-light);
-      margin-bottom: 18px;
+      margin-bottom: 14px;
     }
 
     .finale p {
       max-width: 650px;
       margin: 0 auto;
       color: var(--text-muted);
-      font-size: 1.15rem;
+      font-size: 1.05rem;
     }
 
     /* كانفاس الاحتفال */
     #confetti-canvas {
       position: fixed;
       inset: 0;
+      width: 100%;
+      height: 100%;
       pointer-events: none;
       z-index: 999;
+    }
+
+    /* ================= تحسينات إضافية للشاشات الصغيرة (الموبايل) ================= */
+    @media (max-width: 600px) {
+      .curtain-valance-wrap {
+        height: 58px;
+      }
+      .pull-rope-area {
+        right: 10%;
+      }
+      .rope-cord {
+        height: 165px;
+      }
+      .rope-label {
+        font-size: 0.85rem;
+        padding: 5px 14px;
+      }
+      .hero {
+        min-height: 80dvh;
+        padding: 40px 16px;
+      }
+      .cards-grid {
+        grid-template-columns: 1fr;
+      }
+      #audio-control {
+        bottom: max(14px, env(safe-area-inset-bottom));
+        left: 14px;
+        padding: 8px 13px;
+        font-size: 0.82rem;
+      }
     }
   </style>
 </head>
 <body>
 
   <!-- ================= ملف الصوت في الخلفية ================= -->
-  <!-- 🎵 حط مسار ملف الأغنية/النشيد هنا مكان nasheed.mp3 جوه src="" 🎵 -->
-  <audio id="bg-audio" loop autoplay preload="auto">
+  <audio id="bg-audio" loop preload="auto" playsinline>
     <source src="30_[cut_55sec].mp3" type="audio/mpeg">
   </audio>
 
   <button id="audio-control" onclick="toggleAudio()">
-    <span id="audio-icon">🔊</span>
-    <span id="audio-text">إيقاف الصوت</span>
+    <span id="audio-icon">🔇</span>
+    <span id="audio-text">تشغيل الصوت</span>
   </button>
 
   <canvas id="confetti-canvas"></canvas>
@@ -600,73 +631,17 @@
 
       <div class="stack-section">
         <div class="photo-stack" id="photo-stack" onclick="nextPhoto()">
-          
-          <!-- الصورة 1 -->
-          <div class="stack-photo">
-            <!-- حط مسار الصورة 1 هنا -->
-            <img src="1.jpeg" alt="ذكرى 1">
-          </div>
-
-          <!-- الصورة 2 -->
-          <div class="stack-photo">
-            <!-- حط مسار الصورة 2 هنا -->
-            <img src="2 .jpeg" alt="ذكرى 2">
-          </div>
-
-          <!-- الصورة 3 -->
-          <div class="stack-photo">
-            <!-- حط مسار الصورة 3 هنا -->
-            <img src="3.jpeg" alt="ذكرى 3">
-          </div>
-
-          <!-- الصورة 4 -->
-          <div class="stack-photo">
-            <!-- حط مسار الصورة 4 هنا -->
-            <img src="4.jpeg" alt="ذكرى 4">
-          </div>
-
-          <!-- الصورة 5 -->
-          <div class="stack-photo">
-            <!-- حط مسار الصورة 5 هنا -->
-            <img src="5.jpeg" alt="ذكرى 5">
-          </div>
-
-          <!-- الصورة 6 -->
-          <div class="stack-photo">
-            <!-- حط مسار الصورة 6 هنا -->
-            <img src="6.jpeg" alt="ذكرى 6">
-          </div>
-
-          <!-- الصورة 7 -->
-          <div class="stack-photo">
-            <!-- حط مسار الصورة 7 هنا -->
-            <img src="7.jpeg" alt="ذكرى 7">
-          </div>
-
-          <!-- الصورة 8 -->
-          <div class="stack-photo">
-            <!-- حط مسار الصورة 8 هنا -->
-            <img src="8.jpeg" alt="ذكرى 8">
-          </div>
-
-          <!-- الصورة 9 -->
-          <div class="stack-photo">
-            <!-- حط مسار الصورة 9 هنا -->
-            <img src="9.jpeg" alt="ذكرى 9">
-          </div>
-
-          <!-- الصورة 10 -->
-          <div class="stack-photo">
-            <!-- حط مسار الصورة 10 هنا -->
-            <img src="10.jpeg" alt="ذكرى 10">
-          </div>
-
-          <!-- الصورة 11 -->
-          <div class="stack-photo">
-            <!-- حط مسار الصورة 11 هنا -->
-            <img src="11.jpeg" alt="ذكرى 11">
-          </div>
-
+          <div class="stack-photo"><img src="1.jpeg" alt="ذكرى 1"></div>
+          <div class="stack-photo"><img src="2 .jpeg" alt="ذكرى 2"></div>
+          <div class="stack-photo"><img src="3.jpeg" alt="ذكرى 3"></div>
+          <div class="stack-photo"><img src="4.jpeg" alt="ذكرى 4"></div>
+          <div class="stack-photo"><img src="5.jpeg" alt="ذكرى 5"></div>
+          <div class="stack-photo"><img src="6.jpeg" alt="ذكرى 6"></div>
+          <div class="stack-photo"><img src="7.jpeg" alt="ذكرى 7"></div>
+          <div class="stack-photo"><img src="8.jpeg" alt="ذكرى 8"></div>
+          <div class="stack-photo"><img src="9.jpeg" alt="ذكرى 9"></div>
+          <div class="stack-photo"><img src="10.jpeg" alt="ذكرى 10"></div>
+          <div class="stack-photo"><img src="11.jpeg" alt="ذكرى 11"></div>
         </div>
 
         <div class="stack-controls">
@@ -712,63 +687,62 @@
 
   <script>
     const audio = document.getElementById('bg-audio');
-    const audioControl = document.getElementById('audio-control');
     const audioIcon = document.getElementById('audio-icon');
     const audioText = document.getElementById('audio-text');
 
     const introScreen = document.getElementById('intro-screen');
     const pullRope = document.getElementById('pull-rope');
     const ropeCord = document.getElementById('rope-cord');
-    const baseHeight = 215;
+
+    const getBaseHeight = () => (window.innerWidth <= 600 ? 165 : 215);
 
     let isOpened = false;
     let isDragging = false;
     let startY = 0;
 
-    // دالة تشغيل الصوت وتحديث شكل الزر
-    function playAudioAuto() {
-      audio.play().then(() => {
+    function updateAudioUI(isPlaying) {
+      if (isPlaying) {
         audioIcon.textContent = '🔊';
         audioText.textContent = 'إيقاف الصوت';
-      }).catch(() => {
-        // لو المتصفح منع التشغيل التلقائي بدون تفاعل
+      } else {
         audioIcon.textContent = '🔇';
         audioText.textContent = 'تشغيل الصوت';
-      });
+      }
     }
 
-    // محاولة تشغيل الصوت بمجرد تحميل الصفحة
-    window.addEventListener('DOMContentLoaded', playAudioAuto);
-    window.addEventListener('load', playAudioAuto);
-
-    // لو المتصفح منع الصوت، يشتغل مع أول ضغطة أو لمسة في أي مكان في الصفحة
-    const unlockAudio = () => {
-      if (audio.paused) {
-        playAudioAuto();
+    // تشغيل الصوت مباشرة (لازم يتنادى جوه حدث لمس/ضغط مباشر عشان يشتغل على الآيفون والأندرويد)
+    function startAudioNow() {
+      if (!audio.paused) return;
+      const playPromise = audio.play();
+      if (playPromise !== undefined) {
+        playPromise.then(() => {
+          updateAudioUI(true);
+        }).catch(() => {
+          updateAudioUI(false);
+        });
       }
-      document.removeEventListener('pointerdown', unlockAudio);
-      document.removeEventListener('click', unlockAudio);
-    };
-    document.addEventListener('pointerdown', unlockAudio);
-    document.addEventListener('click', unlockAudio);
+    }
 
     function openCurtain() {
       if (isOpened) return;
       isOpened = true;
 
-      ropeCord.style.height = (baseHeight + 80) + 'px';
+      // تشغيل الصوت فوراً وبشكل متزامن مع أمر الفتح
+      startAudioNow();
+
+      ropeCord.style.height = (getBaseHeight() + 80) + 'px';
 
       setTimeout(() => {
         introScreen.classList.add('opened');
-        if (audio.paused) {
-          playAudioAuto();
-        }
         launchConfetti();
       }, 150);
     }
 
     pullRope.addEventListener('pointerdown', (e) => {
       if (isOpened) return;
+      // فك قفل الصوت في نفس لحظة لمس الحبل (مهم جداً لمتصفحات الموبايل)
+      startAudioNow();
+
       isDragging = true;
       startY = e.clientY;
       pullRope.setPointerCapture(e.pointerId);
@@ -778,9 +752,9 @@
     pullRope.addEventListener('pointermove', (e) => {
       if (!isDragging || isOpened) return;
       const deltaY = Math.max(0, Math.min(130, e.clientY - startY));
-      ropeCord.style.height = (baseHeight + deltaY) + 'px';
+      ropeCord.style.height = (getBaseHeight() + deltaY) + 'px';
 
-      if (deltaY > 55) {
+      if (deltaY > 50) {
         isDragging = false;
         ropeCord.style.transition = 'height 0.25s ease';
         openCurtain();
@@ -796,15 +770,16 @@
 
     function toggleAudio() {
       if (audio.paused) {
-        audio.play();
-        audioIcon.textContent = '🔊';
-        audioText.textContent = 'إيقاف الصوت';
+        audio.play().then(() => updateAudioUI(true)).catch(() => updateAudioUI(false));
       } else {
         audio.pause();
-        audioIcon.textContent = '🔇';
-        audioText.textContent = 'تشغيل الصوت';
+        updateAudioUI(false);
       }
     }
+
+    // تحديث الزر لو المستخدم وقف الصوت من بره أو خلص
+    audio.addEventListener('play', () => updateAudioUI(true));
+    audio.addEventListener('pause', () => updateAudioUI(false));
 
     // ================= منطق كومة الصور الحقيقية =================
     const photos = Array.from(document.querySelectorAll('.stack-photo'));
