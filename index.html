@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>...</title>
+  <!-- خطوط عربية أنيقة من Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-dark: #0b1120;
+      --bg-card: #131c31;
+      --gold: #d4af37;
+      --gold-light: #f3d982;
+      --text-main: #f8fafc;
+      --text-muted: #cbd5e1;
+      --border-gold: rgba(212, 175, 55, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: 'Cairo', sans-serif;
+      overflow-x: hidden;
+      line-height: 1.8;
+    }
+
+    /* ================= 1. شاشة البداية: ستارة مسرحية كاملة ================= */
+    #intro-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      overflow: hidden;
+      pointer-events: auto;
+      transition: visibility 0.2s ease 1.5s;
+    }
+
+    #intro-screen.opened {
+      pointer-events: none;
+      visibility: hidden;
+    }
+
+    /* إضاءة مسرحية دافئة على الستارة */
+    .stage-spotlight {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 42%, rgba(255, 224, 150, 0.2) 0%, rgba(15, 2, 6, 0.55) 70%);
+      pointer-events: none;
+      z-index: 4;
+      transition: opacity 0.8s ease 0.2s;
+    }
+
+    #intro-screen.opened .stage-spotlight {
+      opacity: 0;
+    }
+
+    /* البلتكانة العلوية بأقواس المسرح (Scalloped Valance) */
+    .curtain-valance-wrap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 82px;
+      z-index: 7;
+      display: flex;
+      transition: transform 0.9s cubic-bezier(0.77, 0, 0.175, 1) 0.55s, opacity 0.6s ease 0.75s;
+      filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.8));
+    }
+
+    .valance-swags {
+      flex: 1;
+      height: 100%;
+      background:
+        radial-gradient(circle at 50% 0%, #9b1f38 0%, #6b0f23 65%, #3d0612 100%);
+      border-bottom: 4px solid var(--gold);
+      border-bottom-left-radius: 50% 60%;
+      border-bottom-right-radius: 50% 60%;
+      margin: 0 -2px;
+      box-shadow: inset 0 -10px 18px rgba(0, 0, 0, 0.55);
+    }
+
+    /* شريط الماسورة الذهبي العلوي */
+    .curtain-rod {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 12px;
+      background: linear-gradient(180deg, #fff3c4 0%, #d4af37 55%, #6e4f06 100%);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.7);
+      z-index: 8;
+      transition: transform 0.8s ease 0.65s, opacity 0.5s ease 0.8s;
+    }
+
+    #intro-screen.opened .curtain-valance-wrap,
+    #intro-screen.opened .curtain-rod {
+      transform: translateY(-115%);
+      opacity: 0;
+    }
+
+    /* ضلفتا الستارة المخملية بثنيات مسرحية عميقة */
+    .curtain-panel {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 51%;
+      background:
+        repeating-linear-gradient(
+          90deg,
+          #2a040c 0px,
+          #5c0d1e 20px,
+          #8f1c35 42px,
+          #a3233e 52px,
+          #660f22 72px,
+          #33050f 94px
+        );
+      box-shadow: inset 0 0 90px rgba(0, 0, 0, 0.85);
+      border-bottom: 5px solid var(--gold);
+      transition: transform 1.4s cubic-bezier(0.77, 0, 0.175, 1), border-radius 1.4s ease;
+      z-index: 2;
+    }
+
+    /* حافة ذهبية بشراشيب خفيفة في المنتصف وأسفل الستارة */
+    .curtain-panel::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 14px;
+      background: repeating-linear-gradient(
+        90deg,
+        #d4af37 0px,
+        #f3d982 3px,
+        #8a6508 6px,
+        transparent 8px
+      );
+      opacity: 0.9;
+    }
+
+    .curtain-left {
+      left: 0;
+      border-right: 3px solid var(--gold);
+      transform-origin: top left;
+    }
+
+    .curtain-right {
+      right: 0;
+      border-left: 3px solid var(--gold);
+      transform-origin: top right;
+    }
+
+    /* حركة الفتح المسرحي للجنبين */
+    #intro-screen.opened .curtain-left {
+      transform: translateX(-106%) skewX(-8deg);
+      border-bottom-right-radius: 35% 60%;
+    }
+
+    #intro-screen.opened .curtain-right {
+      transform: translateX(106%) skewX(8deg);
+      border-bottom-left-radius: 35% 60%;
+    }
+
+    /* الحبل الذهبي على يمين الستارة */
+    .pull-rope-area {
+      position: absolute;
+      top: 10px;
+      right: 12%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      z-index: 9;
+      cursor: grab;
+      touch-action: none;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      transition: opacity 0.4s ease;
+    }
+
+    @media (max-width: 600px) {
+      .pull-rope-area {
+        right: 9%;
+      }
+      .curtain-valance-wrap {
+        height: 62px;
+      }
+    }
+
+    .pull-rope-area:active {
+      cursor: grabbing;
+    }
+
+    #intro-screen.opened .pull-rope-area {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .rope-cord {
+      width: 7px;
+      height: 215px;
+      background: repeating-linear-gradient(
+        180deg,
+        #fff1b8 0px,
+        #d4af37 6px,
+        #7a5705 12px
+      );
+      border-radius: 4px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.7);
+      transform-origin: top center;
+      transition: height 0.25s ease;
+    }
+
+    .rope-knot {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #fff6cc, #d4af37 60%, #6e4f06);
+      margin-top: -4px;
+      box-shadow: 0 5px 14px rgba(0, 0, 0, 0.75);
+    }
+
+    .rope-tassel {
+      width: 30px;
+      height: 58px;
+      margin-top: -2px;
+      border-radius: 8px 8px 16px 16px;
+      background: repeating-linear-gradient(
+        90deg,
+        #7a5705 0px,
+        #d4af37 3px,
+        #fff1b8 5px,
+        #a87e09 8px
+      );
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.7);
+    }
+
+    .rope-label {
+      margin-top: 14px;
+      background: rgba(20, 4, 8, 0.9);
+      border: 1.5px solid var(--gold);
+      color: var(--gold-light);
+      padding: 6px 20px;
+      border-radius: 30px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      white-space: nowrap;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6);
+      animation: bounceHint 1.8s ease-in-out infinite;
+    }
+
+    @keyframes bounceHint {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(7px); }
+    }
+
+    /* ================= زر التحكم في الصوت ================= */
+    #audio-control {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      background: var(--bg-card);
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      padding: 10px 16px;
+      border-radius: 30px;
+      cursor: pointer;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.9rem;
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+    }
+
+    /* ================= المحتوى الرئيسي ================= */
+    #main-content {
+      opacity: 1;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* قسم الكشف عن المفاجأة */
+    .hero {
+      min-height: 85vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 60px 20px;
+      background: radial-gradient(circle at top, rgba(212, 175, 55, 0.12), transparent 65%);
+      position: relative;
+    }
+
+    .badge {
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      padding: 6px 20px;
+      border-radius: 30px;
+      font-size: 0.95rem;
+      margin-bottom: 22px;
+      letter-spacing: 0.5px;
+    }
+
+    .hero h1 {
+      font-family: 'Amiri', serif;
+      font-size: clamp(2.4rem, 6vw, 4.2rem);
+      color: var(--gold-light);
+      margin-bottom: 20px;
+      line-height: 1.3;
+    }
+
+    .hero p {
+      font-size: clamp(1.1rem, 2.5vw, 1.35rem);
+      color: var(--text-muted);
+      max-width: 680px;
+      margin-bottom: 35px;
+    }
+
+    .scroll-hint {
+      color: var(--gold);
+      font-size: 0.95rem;
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(8px); }
+    }
+
+    /* عناوين الأقسام */
+    .section-title {
+      text-align: center;
+      margin: 60px 0 30px;
+    }
+
+    .section-title h2 {
+      font-family: 'Amiri', serif;
+      font-size: clamp(1.9rem, 4vw, 2.7rem);
+      color: var(--gold-light);
+      margin-bottom: 10px;
+    }
+
+    .section-title p {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+    }
+
+    /* ================= كومة الصور الحقيقية (Photo Stack) ================= */
+    .stack-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 70px;
+    }
+
+    .photo-stack {
+      position: relative;
+      width: min(360px, 88vw);
+      height: min(450px, 60vh);
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      margin: 15px auto 28px;
+    }
+
+    .stack-photo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      padding: 12px;
+      background: #f8f5ee;
+      border-radius: 10px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease;
+      transform-origin: center bottom;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .stack-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 5px;
+      background: #1e293b;
+      display: block;
+    }
+
+    .stack-photo.sliding-out {
+      transform: translateX(-120%) rotate(-18deg) !important;
+      opacity: 0;
+    }
+
+    .stack-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .stack-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      padding: 10px 22px;
+      border-radius: 50px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .stack-btn:hover {
+      background: var(--gold);
+      color: #0b1120;
+    }
+
+    .stack-counter {
+      color: var(--gold-light);
+      font-weight: 700;
+      font-size: 1rem;
+      min-width: 75px;
+      text-align: center;
+    }
+
+    /* ================= كروت الرسائل التفاعلية ================= */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+      margin-bottom: 70px;
+    }
+
+    .letter-card {
+      background: linear-gradient(145deg, #16213a, #0f172a);
+      border: 1px solid var(--border-gold);
+      border-radius: 16px;
+      padding: 28px 24px;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    .letter-card:hover {
+      border-color: var(--gold);
+      transform: translateY(-4px);
+    }
+
+    .letter-card h3 {
+      color: var(--gold-light);
+      font-size: 1.25rem;
+      margin-bottom: 12px;
+    }
+
+    .letter-hint {
+      color: var(--gold);
+      font-size: 0.9rem;
+      display: inline-block;
+      padding: 4px 14px;
+      border-radius: 20px;
+      background: rgba(212, 175, 55, 0.1);
+    }
+
+    .letter-body {
+      display: none;
+      margin-top: 16px;
+      color: var(--text-muted);
+      font-size: 1.02rem;
+      line-height: 1.9;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding-top: 14px;
+      animation: fadeIn 0.5s ease;
+    }
+
+    .letter-card.opened .letter-body {
+      display: block;
+    }
+
+    .letter-card.opened .letter-hint {
+      display: none;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ================= الختام ================= */
+    .finale {
+      background: linear-gradient(180deg, transparent, rgba(212, 175, 55, 0.08));
+      border-top: 1px solid var(--border-gold);
+      text-align: center;
+      padding: 70px 20px 90px;
+      margin-top: 40px;
+    }
+
+    .finale h2 {
+      font-family: 'Amiri', serif;
+      font-size: clamp(2rem, 4.5vw, 3rem);
+      color: var(--gold-light);
+      margin-bottom: 18px;
+    }
+
+    .finale p {
+      max-width: 650px;
+      margin: 0 auto;
+      color: var(--text-muted);
+      font-size: 1.15rem;
+    }
+
+    /* كانفاس الاحتفال */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 999;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= ملف الصوت في الخلفية ================= -->
+  <!-- حط مسار ملف الصوت/النشيد هنا جوه src="" -->
+  <audio id="bg-audio" loop>
+    <source src="nasheed.mp3" type="audio/mpeg">
+  </audio>
+
+  <button id="audio-control" onclick="toggleAudio()">
+    <span id="audio-icon">🔊</span>
+    <span id="audio-text">إيقاف الصوت</span>
+  </button>
+
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- ================= 1. شاشة البداية: الستارة المسرحية والحبل على اليمين ================= -->
+  <div id="intro-screen">
+    <div class="curtain-rod"></div>
+
+    <!-- البلتكانة العلوية المقوسة زي المسرح -->
+    <div class="curtain-valance-wrap">
+      <div class="valance-swags"></div>
+      <div class="valance-swags"></div>
+      <div class="valance-swags"></div>
+      <div class="valance-swags"></div>
+    </div>
+
+    <div class="curtain-panel curtain-left"></div>
+    <div class="curtain-panel curtain-right"></div>
+    <div class="stage-spotlight"></div>
+
+    <div class="pull-rope-area" id="pull-rope">
+      <div class="rope-cord" id="rope-cord"></div>
+      <div class="rope-knot"></div>
+      <div class="rope-tassel"></div>
+      <div class="rope-label">↓ شد الحبل</div>
+    </div>
+  </div>
+
+  <!-- ================= 2. محتوى الموقع بعد فتح الستارة ================= -->
+  <div id="main-content">
+    
+    <!-- الترحيب وكشف المفاجأة -->
+    <section class="hero">
+      <div class="badge">✨ يوم مميز جداً ✨</div>
+      <h1>كل سنة وأنت طيب يا بابا</h1>
+      <p>
+        النهاردة مش يوم عادي... النهاردة عيد ميلاد أغلى إنسان في حياتي، السند والقدوة والأمان. 
+        عملت لك المكان الصغير ده عشان أقولك شكراً على كل لحظة وكل تعب، ونفتكر سوا رحلة عمر حلوة.
+      </p>
+      <div class="scroll-hint">⬇️ انزل لتحت عشان تقلّب في الصور والرسائل</div>
+    </section>
+
+    <div class="container">
+      
+      <!-- قسم كومة الصور الحقيقية (11 صورة بدون كابشن) -->
+      <div class="section-title">
+        <h2>ألبوم ذكرياتنا</h2>
+        <p>اضغط على الصورة عشان تقلّب وتشوف اللي بعدها</p>
+      </div>
+
+      <div class="stack-section">
+        <div class="photo-stack" id="photo-stack" onclick="nextPhoto()">
+          
+          <!-- الصورة 1 -->
+          <div class="stack-photo">
+            <!-- حط مسار الصورة 1 هنا -->
+            <img src="1.jpeg" alt="ذكرى 1">
+          </div>
+
+          <!-- الصورة 2 -->
+          <div class="stack-photo">
+            <!-- حط مسار الصورة 2 هنا -->
+            <img src="2 .jpeg" alt="ذكرى 2">
+          </div>
+
+          <!-- الصورة 3 -->
+          <div class="stack-photo">
+            <!-- حط مسار الصورة 3 هنا -->
+            <img src="3.jpeg" alt="ذكرى 3">
+          </div>
+
+          <!-- الصورة 4 -->
+          <div class="stack-photo">
+            <!-- حط مسار الصورة 4 هنا -->
+            <img src="4.jpeg" alt="ذكرى 4">
+          </div>
+
+          <!-- الصورة 5 -->
+          <div class="stack-photo">
+            <!-- حط مسار الصورة 5 هنا -->
+            <img src="5.jpeg" alt="ذكرى 5">
+          </div>
+
+          <!-- الصورة 6 -->
+          <div class="stack-photo">
+            <!-- حط مسار الصورة 6 هنا -->
+            <img src="6.jpeg" alt="ذكرى 6">
+          </div>
+
+          <!-- الصورة 7 -->
+          <div class="stack-photo">
+            <!-- حط مسار الصورة 7 هنا -->
+            <img src="7.jpeg" alt="ذكرى 7">
+          </div>
+
+          <!-- الصورة 8 -->
+          <div class="stack-photo">
+            <!-- حط مسار الصورة 8 هنا -->
+            <img src="8.jpeg" alt="ذكرى 8">
+          </div>
+
+          <!-- الصورة 9 -->
+          <div class="stack-photo">
+            <!-- حط مسار الصورة 9 هنا -->
+            <img src="9.jpeg" alt="ذكرى 9">
+          </div>
+
+          <!-- الصورة 10 -->
+          <div class="stack-photo">
+            <!-- حط مسار الصورة 10 هنا -->
+            <img src="10.jpeg" alt="ذكرى 10">
+          </div>
+
+          <!-- الصورة 11 -->
+          <div class="stack-photo">
+            <!-- حط مسار الصورة 11 هنا -->
+            <img src="11.jpeg" alt="ذكرى 11">
+          </div>
+
+        </div>
+
+        <div class="stack-controls">
+          <button class="stack-btn" onclick="prevPhoto()">السابقة</button>
+          <span class="stack-counter" id="stack-counter">1 / 11</span>
+          <button class="stack-btn" onclick="nextPhoto()">التالية</button>
+        </div>
+      </div>
+
+      <!-- قسم الرسائل التفاعلية -->
+      <div class="section-title">
+        <h2>كلمات من القلب ليك</h2>
+        <p>اضغط على كل كارت عشان تقرأ الرسالة اللي جواه</p>
+      </div>
+
+      <div class="cards-grid">
+        <div class="letter-card" onclick="this.classList.toggle('opened')">
+          <h3>💌 رسالة شكر</h3>
+          <span class="letter-hint">اضغط لفتح الرسالة</span>
+          <p class="letter-body">
+            شكراً يا بابا على كل مرة جيت فيها على نفسك عشان راحتنا، وعلى كل نصيحة وجهتني بيها في وقتها. مهما كبرت هفضل محتاج رأيك ودعوتك في كل خطوة.
+          </p>
+        </div>
+
+        <div class="letter-card" onclick="this.classList.toggle('opened')">
+          <h3>🤲 دعوة من القلب</h3>
+          <span class="letter-hint">اضغط لفتح الرسالة</span>
+          <p class="letter-body">
+            بدعي ربنا في يوم ميلادك يبارك في صحتك وعمرك، ويرزقك راحة البال والسعادة اللي تستحقها أضعاف مضاعفة، وما يحرمناش من وجودك وسطنا أبداً.
+          </p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- الختام -->
+    <footer class="finale">
+      <h2>دمت لنا سنداً وقدوة يا بابا</h2>
+      <p>كل سنة وأنت بخير وصحة وعافية، وعقبال سنين كتير جاية كلها خير وبركة ورضا.</p>
+    </footer>
+
+  </div>
+
+  <script>
+    const audio = document.getElementById('bg-audio');
+    const audioControl = document.getElementById('audio-control');
+    const audioIcon = document.getElementById('audio-icon');
+    const audioText = document.getElementById('audio-text');
+
+    const introScreen = document.getElementById('intro-screen');
+    const pullRope = document.getElementById('pull-rope');
+    const ropeCord = document.getElementById('rope-cord');
+    const baseHeight = 215;
+
+    let isOpened = false;
+    let isDragging = false;
+    let startY = 0;
+
+    function openCurtain() {
+      if (isOpened) return;
+      isOpened = true;
+
+      ropeCord.style.height = (baseHeight + 80) + 'px';
+
+      setTimeout(() => {
+        introScreen.classList.add('opened');
+        audio.play().then(() => {
+          audioControl.style.display = 'flex';
+        }).catch(() => {
+          audioControl.style.display = 'flex';
+          audioIcon.textContent = '🔇';
+          audioText.textContent = 'تشغيل الصوت';
+        });
+        launchConfetti();
+      }, 150);
+    }
+
+    pullRope.addEventListener('pointerdown', (e) => {
+      if (isOpened) return;
+      isDragging = true;
+      startY = e.clientY;
+      pullRope.setPointerCapture(e.pointerId);
+      ropeCord.style.transition = 'none';
+    });
+
+    pullRope.addEventListener('pointermove', (e) => {
+      if (!isDragging || isOpened) return;
+      const deltaY = Math.max(0, Math.min(130, e.clientY - startY));
+      ropeCord.style.height = (baseHeight + deltaY) + 'px';
+
+      if (deltaY > 55) {
+        isDragging = false;
+        ropeCord.style.transition = 'height 0.25s ease';
+        openCurtain();
+      }
+    });
+
+    pullRope.addEventListener('pointerup', () => {
+      if (!isDragging || isOpened) return;
+      isDragging = false;
+      ropeCord.style.transition = 'height 0.25s ease';
+      openCurtain();
+    });
+
+    function toggleAudio() {
+      if (audio.paused) {
+        audio.play();
+        audioIcon.textContent = '🔊';
+        audioText.textContent = 'إيقاف الصوت';
+      } else {
+        audio.pause();
+        audioIcon.textContent = '🔇';
+        audioText.textContent = 'تشغيل الصوت';
+      }
+    }
+
+    // ================= منطق كومة الصور الحقيقية =================
+    const photos = Array.from(document.querySelectorAll('.stack-photo'));
+    const counterEl = document.getElementById('stack-counter');
+    let currentIndex = 0;
+    let isAnimating = false;
+
+    const rotations = [0, -4, 3.5, -2.5, 4.5, -3.5, 2, -5, 3, -2, 4];
+
+    function updateStack() {
+      const total = photos.length;
+      counterEl.textContent = `${currentIndex + 1} / ${total}`;
+
+      photos.forEach((photo, idx) => {
+        const pos = (idx - currentIndex + total) % total;
+        const rot = rotations[pos % rotations.length];
+        const scale = Math.max(0.88, 1 - pos * 0.03);
+        const translateY = pos * 5;
+
+        photo.classList.remove('sliding-out');
+        photo.style.zIndex = total - pos;
+        photo.style.transform = `translateY(${translateY}px) scale(${scale}) rotate(${rot}deg)`;
+        photo.style.opacity = pos > 4 ? 0 : 1;
+      });
+    }
+
+    function nextPhoto() {
+      if (isAnimating || photos.length <= 1) return;
+      isAnimating = true;
+
+      const topPhoto = photos[currentIndex];
+      topPhoto.classList.add('sliding-out');
+
+      setTimeout(() => {
+        currentIndex = (currentIndex + 1) % photos.length;
+        updateStack();
+        isAnimating = false;
+      }, 380);
+    }
+
+    function prevPhoto() {
+      if (isAnimating || photos.length <= 1) return;
+      currentIndex = (currentIndex - 1 + photos.length) % photos.length;
+      updateStack();
+    }
+
+    updateStack();
+
+    // تأثير قصاصات الاحتفال الذهبية (Confetti)
+    const canvas = document.getElementById('confetti-canvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    function launchConfetti() {
+      const colors = ['#d4af37', '#f3d982', '#ffffff', '#b8860b'];
+      for (let i = 0; i < 120; i++) {
+        particles.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height - canvas.height,
+          size: Math.random() * 7 + 4,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          speedY: Math.random() * 3 + 2,
+          speedX: Math.random() * 2 - 1,
+          rotation: Math.random() * 360
+        });
+      }
+    }
+
+    function animateConfetti() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach((p, index) => {
+        p.y += p.speedY;
+        p.x += p.speedX;
+        p.rotation += 3;
+
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate((p.rotation * Math.PI) / 180);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+        ctx.restore();
+
+        if (p.y > canvas.height) {
+          particles.splice(index, 1);
+        }
+      });
+      requestAnimationFrame(animateConfetti);
+    }
+    animateConfetti();
+  </script>
+</body>
+</html>
