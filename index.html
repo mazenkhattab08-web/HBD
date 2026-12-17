@@ -275,8 +275,8 @@
       cursor: pointer;
       font-family: 'Cairo', sans-serif;
       font-size: 0.9rem;
-      z-index: 1000;
-      display: none;
+      z-index: 10000;
+      display: flex;
       align-items: center;
       gap: 8px;
       box-shadow: 0 4px 15px rgba(0,0,0,0.4);
@@ -540,9 +540,9 @@
 <body>
 
   <!-- ================= ملف الصوت في الخلفية ================= -->
-  <!-- حط مسار ملف الصوت/النشيد هنا جوه src="" -->
-  <audio id="bg-audio" loop>
-    <source src="nasheed.mp3" type="audio/mpeg">
+  <!-- 🎵 حط مسار ملف الأغنية/النشيد هنا مكان nasheed.mp3 جوه src="" 🎵 -->
+  <audio id="bg-audio" loop autoplay preload="auto">
+    <source src="30_[cut_55sec].mp3" type="audio/mpeg">
   </audio>
 
   <button id="audio-control" onclick="toggleAudio()">
@@ -725,6 +725,33 @@
     let isDragging = false;
     let startY = 0;
 
+    // دالة تشغيل الصوت وتحديث شكل الزر
+    function playAudioAuto() {
+      audio.play().then(() => {
+        audioIcon.textContent = '🔊';
+        audioText.textContent = 'إيقاف الصوت';
+      }).catch(() => {
+        // لو المتصفح منع التشغيل التلقائي بدون تفاعل
+        audioIcon.textContent = '🔇';
+        audioText.textContent = 'تشغيل الصوت';
+      });
+    }
+
+    // محاولة تشغيل الصوت بمجرد تحميل الصفحة
+    window.addEventListener('DOMContentLoaded', playAudioAuto);
+    window.addEventListener('load', playAudioAuto);
+
+    // لو المتصفح منع الصوت، يشتغل مع أول ضغطة أو لمسة في أي مكان في الصفحة
+    const unlockAudio = () => {
+      if (audio.paused) {
+        playAudioAuto();
+      }
+      document.removeEventListener('pointerdown', unlockAudio);
+      document.removeEventListener('click', unlockAudio);
+    };
+    document.addEventListener('pointerdown', unlockAudio);
+    document.addEventListener('click', unlockAudio);
+
     function openCurtain() {
       if (isOpened) return;
       isOpened = true;
@@ -733,13 +760,9 @@
 
       setTimeout(() => {
         introScreen.classList.add('opened');
-        audio.play().then(() => {
-          audioControl.style.display = 'flex';
-        }).catch(() => {
-          audioControl.style.display = 'flex';
-          audioIcon.textContent = '🔇';
-          audioText.textContent = 'تشغيل الصوت';
-        });
+        if (audio.paused) {
+          playAudioAuto();
+        }
         launchConfetti();
       }, 150);
     }
